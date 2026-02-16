@@ -1,0 +1,33 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.auto.tfvars
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+crash.log
+
+# Secrets & keys — NEVER commit
+.env
+.env.*
+!.env.example
+secrets.*
+credentials*
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+
+# Cloud credentials
+.aws/
+.azure/
+gcp-*.json
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
