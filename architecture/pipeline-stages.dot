@@ -1,0 +1,24 @@
+// Microservices CI/CD Capstone — Pipeline Stages (Graphviz DOT)
+// Render: dot -Tpng pipeline-stages.dot -o pipeline-stages.png
+
+digraph PipelineStages {
+    rankdir=LR;
+    bgcolor="white";
+    fontname="Helvetica";
+    node [fontname="Helvetica", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Helvetica", fontsize=9];
+
+    trigger [label="git push", fillcolor="#e3f2fd", shape=ellipse];
+
+    s1 [label="Build\n(Maven)", fillcolor="#ede7f6"];
+    s2 [label="Unit Test", fillcolor="#e1bee7"];
+    s3 [label="Code Quality\n(SonarQube)", fillcolor="#fff3e0"];
+    s4 [label="Package\n(Docker images)", fillcolor="#c8e6c9"];
+    s5 [label="Push to Nexus\n(registry)", fillcolor="#ffe0b2"];
+    s6 [label="Deploy to RKE\n(Rancher K8s)", fillcolor="#bbdefb"];
+    s7 [label="Smoke Test", fillcolor="#b2dfdb"];
+
+    done [label="PetClinic live\non Kubernetes", fillcolor="#a5d6a7", shape=ellipse];
+
+    trigger -> s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7 -> done;
+}
