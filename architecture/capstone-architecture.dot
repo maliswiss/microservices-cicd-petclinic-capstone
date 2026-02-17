@@ -1,0 +1,44 @@
+// Microservices CI/CD Capstone — Full Architecture (Graphviz DOT)
+// Render: dot -Tpng capstone-architecture.dot -o capstone-architecture.png
+//
+// Spring PetClinic microservices, built and deployed through a Jenkins pipeline
+// using Nexus (artifacts/registry), Rancher/RKE (Kubernetes), across dedicated
+// Terraform-provisioned servers.
+
+digraph Capstone {
+    rankdir=TB;
+    bgcolor="white";
+    fontname="Helvetica";
+    node [fontname="Helvetica", shape=box, style="rounded,filled", fontsize=10];
+    edge [fontname="Helvetica", fontsize=9];
+
+    dev [label="Developer\ngit push", fillcolor="#e3f2fd", shape=ellipse];
+
+    subgraph cluster_infra {
+        label="Terraform-provisioned servers (AWS EC2)";
+        style="rounded,dashed";
+        color="#7e57c2";
+
+        jenkins [label="Jenkins Server\n(CI/CD orchestrator)", fillcolor="#ede7f6"];
+        nexus   [label="Nexus Server\n(artifact + Docker registry)", fillcolor="#ffe0b2"];
+        devsrv  [label="Dev Server\n(build + test + SonarQube)", fillcolor="#fff3e0"];
+    }
+
+    subgraph cluster_rancher {
+        label="Rancher / RKE Kubernetes Cluster";
+        style="rounded,dashed";
+        color="#326ce5";
+        rancher [label="Rancher\n(cluster management)", fillcolor="#bbdefb"];
+        rke     [label="RKE worker nodes\nPetClinic microservices", fillcolor="#c8e6c9"];
+    }
+
+    user [label="End user", fillcolor="#e3f2fd", shape=ellipse];
+
+    dev     -> jenkins [label="trigger"];
+    jenkins -> devsrv  [label="build + test"];
+    jenkins -> nexus   [label="push images/artifacts"];
+    jenkins -> rancher [label="deploy"];
+    nexus   -> rke     [label="pull images"];
+    rancher -> rke     [label="manages"];
+    user    -> rke     [label="HTTP"];
+}
